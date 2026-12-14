@@ -1,0 +1,531 @@
+{
+  "workType": "homework",
+  "releaseId": "KDVOWA",
+  "student": "Кошина Александра",
+  "group": "9/2-РПО-25/3",
+  "version": "The Grid Edition 2.4.6 · 1.0 · KDVOWA",
+  "startedAt": "2026-12-14T21:33:39.253453761Z",
+  "updatedAt": "2026-12-14T23:40:22.003594669Z",
+  "tasks": {
+    "1.1": {
+      "code": "ALTER TABLE items ADD COLUMN location text;\nALTER TABLE items ALTER COLUMN location SET DEFAULT 'Склад';\n\nUPDATE items SET location = 'Склад'\nWHERE location IS NULL;\nALTER TABLE items ALTER COLUMN location SET NOT NULL;\n\nALTER TABLE items ADD CONSTRAINT items_sku_uk UNIQUE(sku);",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "f2400d559d59ed854c8b62c301c4c664448be133c5d5b80d8b4232119827db06",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | title | category_id | price_text | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | уточнить | 2 | unknown | C | Склад\nD404 | Насадка | 3 | 600 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80 | 8 | active | F | Склад\nСтрок: 6",
+            "actual": "sku | title | category_id | price_text | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | уточнить | 2 | unknown | C | Склад\nD404 | Насадка | 3 | 600 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80 | 8 | active | F | Склад\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | title | category_id | price_text | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | уточнить | 3 | unknown | C2 | Склад\nD404 | Насадка | 3 | 700 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "actual": "sku | title | category_id | price_text | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | уточнить | 3 | unknown | C2 | Склад\nD404 | Насадка | 3 | 700 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Тип, обязательность и default",
+            "input": "Тип, обязательность и default",
+            "expected": "column_name | data_type | is_nullable | column_default\nlocation | text | NO | 'Склад'::text\nСтрок: 1",
+            "actual": "column_name | data_type | is_nullable | column_default\nlocation | text | NO | 'Склад'::text\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Уникальность артикула",
+            "input": "Уникальность артикула",
+            "expected": "constraint_name | constraint_type\nitems_sku_uk | UNIQUE\nСтрок: 1",
+            "actual": "constraint_name | constraint_type\nitems_sku_uk | UNIQUE\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 1187,
+        "checkedAt": "2026-12-14T21:47:29.021923117Z"
+      },
+      "updatedAt": "2026-12-14T21:47:30.209474285Z"
+    },
+    "1.2": {
+      "code": "SELECT sku, price_text FROM items WHERE price_text = 'уточнить';\n\nUPDATE items\n    SET price_text = '3100.50'\n    WHERE sku = 'C303' AND price_text = 'уточнить';\n\nALTER TABLE items \n    ALTER COLUMN price_text TYPE numeric(10, 2)\n    USING price_text::numeric(10, 2);\n\nALTER TABLE items RENAME COLUMN price_text TO price;\nALTER TABLE items RENAME COLUMN title TO item_name;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "f87363573da9f85347dd73bf170776a67a1524d8220fa703c472f55d8b7ac992",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | unknown | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nСтрок: 6",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | unknown | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | unknown | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | unknown | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Проверка переименования и типа",
+            "input": "Проверка переименования и типа",
+            "expected": "column_name | data_type | numeric_precision | numeric_scale | is_nullable\nitem_name | text | NULL | NULL | NO\nprice | numeric | 10 | 2 | NO\nСтрок: 2",
+            "actual": "column_name | data_type | numeric_precision | numeric_scale | is_nullable\nitem_name | text | NULL | NULL | NO\nprice | numeric | 10 | 2 | NO\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 738,
+        "checkedAt": "2026-12-14T22:03:15.902434228Z"
+      },
+      "updatedAt": "2026-12-14T22:03:16.686827328Z"
+    },
+    "1.3": {
+      "code": "ALTER TABLE items ADD CONSTRAINT items_price_ck CHECK(price \u003e= 0);\n\nALTER TABLE items ADD CONSTRAINT items_status_ck CHECK(status IN ('active', 'paused', 'retired')) NOT VALID;\n\nUPDATE items\n    SET status = 'paused'\n    WHERE status = 'unknown' OR status IS NULL OR status NOT IN ('active', 'paused', 'retired');\n\nALTER TABLE items VALIDATE CONSTRAINT items_status_ck;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "eff32268e5e1966056073c79322781c1803ea8e4d987a09d17d8b2b84c0988a1",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nСтрок: 6",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nСтрок: 6",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Именованные CHECK",
+            "input": "Именованные CHECK",
+            "expected": "constraint_name | constraint_type\nitems_price_ck | CHECK\nitems_status_ck | CHECK\nСтрок: 2",
+            "actual": "constraint_name | constraint_type\nitems_price_ck | CHECK\nitems_status_ck | CHECK\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 714,
+        "checkedAt": "2026-12-14T22:31:32.703090885Z"
+      },
+      "updatedAt": "2026-12-14T22:31:33.417482135Z"
+    },
+    "2.1": {
+      "code": "INSERT INTO items (sku, item_name, category_id, price, stock)\nVALUES\n    ('N101', 'Шуруповёрт', 1, 3200.00, 3),\n    ('N102', 'Рулетка', 3, 450.00, 6)\nRETURNING sku, item_name, stock, location;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "abae1e6fd277e5923fa6ba387b6c432b006b9c8e044e760e3eea4be0b8d8c076",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 8",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 8",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 411,
+        "checkedAt": "2026-12-14T22:38:34.191404705Z"
+      },
+      "updatedAt": "2026-12-14T22:38:34.603260379Z"
+    },
+    "2.2": {
+      "code": "INSERT INTO items (sku, item_name, category_id, price, stock)\nSELECT sku, item_name, category_id, price, stock\nFROM incoming\nRETURNING sku, price, stock;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "39cb6eb16747417cc6b1dab8782f5ccf3d593964aee9042586fdaefc4cdaa200",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2400.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 13",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2750.50 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3100.50 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3200.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 13",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Исходник импорта сохранён",
+            "input": "Исходник импорта сохранён",
+            "expected": "sku | item_name | category_id | price | stock\nI901 | Кисть | 2 | 180.00 | 9\nI902 | Бита | 3 | 250.00 | 4\nСтрок: 2",
+            "actual": "sku | item_name | category_id | price | stock\nI901 | Кисть | 2 | 180.00 | 9\nI902 | Бита | 3 | 250.00 | 4\nСтрок: 2",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Исходник импорта сохранён",
+            "input": "Исходник импорта сохранён",
+            "expected": "sku | item_name | category_id | price | stock\nI901 | Кисть | 2 | 210.50 | 6\nI902 | Бита | 3 | 275.00 | 0\nI903 | Лента | 2 | 90.25 | 15\nСтрок: 3",
+            "actual": "sku | item_name | category_id | price | stock\nI901 | Кисть | 2 | 210.50 | 6\nI902 | Бита | 3 | 275.00 | 0\nI903 | Лента | 2 | 90.25 | 15\nСтрок: 3",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 956,
+        "checkedAt": "2026-12-14T22:42:00.850126547Z"
+      },
+      "updatedAt": "2026-12-14T22:42:01.807196691Z"
+    },
+    "2.3": {
+      "code": "SELECT i.sku, i.price, i.price * 1.1 AS future_price\nFROM items i JOIN categories c ON i.category_id=c.category_id\nWHERE c.title='Инструменты';\n\nUPDATE items AS i\nSET price = ROUND(i.price * 1.1, 2)::numeric(10, 2)\nFROM categories AS c\nWHERE i.category_id = c.category_id AND c.title = 'Инструменты'\nRETURNING i.sku, i.price;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "f6166d3fa00f65b654a58c7345869ba4df8ff641e53380545b7e551acf768f29",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nE505 | Диск | 2 | 120.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 10",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 13",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nE505 | Диск | 2 | 200.00 | 0 | retired | E2 | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 13",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 383,
+        "checkedAt": "2026-12-14T22:48:44.325704312Z"
+      },
+      "updatedAt": "2026-12-14T22:48:44.709176716Z"
+    },
+    "2.4": {
+      "code": "SELECT i.sku, i.item_name, i.stock, i.status\n    FROM items AS i\n    JOIN categories AS c ON i.category_id = c.category_id\n    WHERE c.title = 'Расходники' AND i.stock = 0 AND i.status = 'retired';\n\nDELETE FROM items AS i\nUSING categories AS c\nWHERE i.category_id = c.category_id \n    AND c.title = 'Расходники' \n    AND i.stock = 0 \n    AND i.status = 'retired'\nRETURNING i.sku, i.item_name;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "feedaf347d009df21e5ddae818afc34532f54d024a1dd4b991328ecbb246e969",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 9",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 9",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 12",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nСтрок: 12",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Справочник категорий сохранён",
+            "input": "Справочник категорий сохранён",
+            "expected": "category_id | title\n1 | Инструменты\n2 | Расходники\n3 | Оснастка\nСтрок: 3",
+            "actual": "category_id | title\n1 | Инструменты\n2 | Расходники\n3 | Оснастка\nСтрок: 3",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 781,
+        "checkedAt": "2026-12-14T23:03:21.735611465Z"
+      },
+      "updatedAt": "2026-12-14T23:03:22.518079494Z"
+    },
+    "2.5": {
+      "code": "INSERT INTO items (sku,item_name,category_id,price,stock)\nVALUES\n    ('B202', 'Свёрла', 2, 999.00, 99),\n    ('N103', 'Шестигранник', 3, 220.00, 5)\nON CONFLICT (sku) DO NOTHING\nRETURNING sku,stock;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "71bbccc3899461711864123721bfbb0ea9498d807747c9f3534b3b5c96737c29",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nСтрок: 10",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 5 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nСтрок: 10",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nСтрок: 13",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 7 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nСтрок: 13",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 372,
+        "checkedAt": "2026-12-14T23:29:27.549901478Z"
+      },
+      "updatedAt": "2026-12-14T23:29:27.922975424Z"
+    },
+    "2.6": {
+      "code": "INSERT INTO items AS i (sku,item_name,category_id,price,stock)\nVALUES\n    ('A101', 'Дрель', 1, 1000.00, 4),\n    ('N104', 'Молоток', 1, 850.00, 2)\nON CONFLICT (sku) DO UPDATE\nSET stock = i.stock + EXCLUDED.stock\nRETURNING sku, price, stock;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "e53c1a31f992a3965d84702aa1768dd0354b9d3dd99775c59a1aaa5364e731e0",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 9 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 11",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 9 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 11",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 11 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 14",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 11 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 14",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 400,
+        "checkedAt": "2026-12-14T23:38:43.89924466Z"
+      },
+      "updatedAt": "2026-12-14T23:38:44.300418576Z"
+    },
+    "2.7": {
+      "code": "BEGIN;\nSELECT count(*) AS incoming_count FROM incoming;\nTRUNCATE TABLE incoming;\nSELECT count(*) AS incoming_count FROM incoming;\nCOMMIT;",
+      "result": {
+        "status": "passed",
+        "message": "Все наборы данных пройдены.",
+        "codeHash": "d2804924d63b1fdba8ff0b79a67a9cb68f48e0a63944894e75fef655a7e818f0",
+        "compiler": "PostgreSQL",
+        "standard": "PostgreSQL",
+        "compilation": "",
+        "cases": [
+          {
+            "name": "Основной набор — сохранность каталога",
+            "input": "Основной набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 9 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 11",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 2640.00 | 9 | active | A | Склад\nB202 | Свёрла | 2 | 350.00 | 12 | active | B | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 2 | paused | C | Склад\nD404 | Насадка | 3 | 600.00 | 0 | retired | D | Склад\nF606 | Перчатки | 2 | 80.00 | 8 | active | F | Склад\nI901 | Кисть | 2 | 180.00 | 9 | active | NULL | Склад\nI902 | Бита | 3 | 250.00 | 4 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 11",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Дополнительный набор — сохранность каталога",
+            "input": "Дополнительный набор — сохранность каталога",
+            "expected": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 11 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 14",
+            "actual": "sku | item_name | category_id | price | stock | status | legacy_note | location\nA101 | Дрель | 1 | 3025.55 | 11 | active | A2 | Склад\nB202 | Свёрла | 2 | 450.00 | 4 | active | NULL | Склад\nC303 | Шлифмашина | 1 | 3410.55 | 3 | paused | C2 | Склад\nD404 | Насадка | 3 | 700.00 | 0 | retired | NULL | Склад\nF606 | Перчатки | 2 | 95.00 | 9 | active | F2 | Склад\nG707 | Фильтр | 2 | 125.00 | 0 | active | G2 | Склад\nH808 | Патрон | 2 | 320.00 | 2 | retired | H2 | Склад\nI901 | Кисть | 2 | 210.50 | 6 | active | NULL | Склад\nI902 | Бита | 3 | 275.00 | 0 | active | NULL | Склад\nI903 | Лента | 2 | 90.25 | 15 | active | NULL | Склад\nN101 | Шуруповёрт | 1 | 3520.00 | 3 | active | NULL | Склад\nN102 | Рулетка | 3 | 450.00 | 6 | active | NULL | Склад\nN103 | Шестигранник | 3 | 220.00 | 5 | active | NULL | Склад\nN104 | Молоток | 1 | 850.00 | 2 | active | NULL | Склад\nСтрок: 14",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Импорт очищен",
+            "input": "Импорт очищен",
+            "expected": "incoming_count\n0\nСтрок: 1",
+            "actual": "incoming_count\n0\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Импорт очищен",
+            "input": "Импорт очищен",
+            "expected": "incoming_count\n0\nСтрок: 1",
+            "actual": "incoming_count\n0\nСтрок: 1",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          },
+          {
+            "name": "Справочник сохранён",
+            "input": "Справочник сохранён",
+            "expected": "category_id | title\n1 | Инструменты\n2 | Расходники\n3 | Оснастка\nСтрок: 3",
+            "actual": "category_id | title\n1 | Инструменты\n2 | Расходники\n3 | Оснастка\nСтрок: 3",
+            "stderr": "",
+            "passed": true,
+            "exit": 0,
+            "expectedExit": 0,
+            "durationMs": 0,
+            "message": "Таблица совпадает с ожидаемой."
+          }
+        ],
+        "durationMs": 1097,
+        "checkedAt": "2026-12-14T23:40:20.905735905Z"
+      },
+      "updatedAt": "2026-12-14T23:40:22.003594459Z"
+    }
+  }
+}
