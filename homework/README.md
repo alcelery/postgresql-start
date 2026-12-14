@@ -15,7 +15,7 @@
 | 07 | [07-1-nf](./07-1-nf/README.md) | Приведение к 1НФ | 27.11.2026 |
 | 08 | [08-trainer-join](./08-trainer-join/README.md) | Использование JOIN | 1.12.2026 |
 | 09 | [09-join-task](./09-join-task/README.md) | Использование JOIN | 6.12.2026 |
-| 10 | [09-join-task](./10-trainer-alter/README.md) | Использование ALTER TABLE и безопасной миграции | 17.12.2026 |
+| 10 | [10-trainer-alter](./10-trainer-alter/README.md) | Использование ALTER TABLE и безопасной миграции | 17.12.2026 |
 
 
 Список дополняется по мере выдачи работ. Для задания с SQL сохраняйте
